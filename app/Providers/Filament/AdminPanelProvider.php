@@ -19,8 +19,6 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 use WatheqAlshowaiter\FilamentStickyTableHeader\StickyTableHeaderPlugin;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
-// use Fruitcake\LaravelDebugbar\Facades\Debugbar;
-// use Fruitcake\LaravelDebugbar\Middleware\DebugbarEnabled;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Ssjowowo\FilamentReportSuite\FilamentReportSuitePlugin;
 
@@ -30,7 +28,7 @@ class AdminPanelProvider extends PanelProvider
     {
         FilamentView::registerRenderHook(
             PanelsRenderHook::BODY_END,
-            fn() => view('components.head.tinymce-config')
+            fn() => view('components.scripts')
         );
     }
 

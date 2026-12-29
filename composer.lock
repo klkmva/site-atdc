@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dd1e5387a18d959c998214e17ba74814",
+    "content-hash": "8aa292c4af247976c400afd7e8f64fbd",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -3376,50 +3376,6 @@
                 "source": "https://github.com/kirschbaum-development/eloquent-power-joins/tree/4.3.6"
             },
             "time": "2026-10-24T14:38:24+00:00"
-        },
-        {
-            "name": "klkmva/php-clipboard",
-            "version": "1.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/klkmva/phpClipboard.git",
-                "reference": "032c9d96b3eb32862d5897609d86cf10b5f6a980"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/klkmva/phpClipboard/zipball/032c9d96b3eb32862d5897609d86cf10b5f6a980",
-                "reference": "032c9d96b3eb32862d5897609d86cf10b5f6a980",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=7.2"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "klkmva\\PHPClipboard\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Ed Grosvenor",
-                    "email": "ed.grosvenor@wickedviral.com"
-                },
-                {
-                    "name": "Michel Lejeau",
-                    "email": "contact@miclej.fr"
-                }
-            ],
-            "description": "A PHP wrapper for Windows, Linux, and Mac Copy to Clipboard commands",
-            "support": {
-                "issues": "https://github.com/klkmva/phpClipboard/issues",
-                "source": "https://github.com/klkmva/phpClipboard/tree/v1.0.0"
-            },
-            "time": "2026-09-29T18:51:31+00:00"
         },
         {
             "name": "laravel/fortify",
@@ -11190,65 +11146,6 @@
                 "source": "https://github.com/tijsverkoyen/CssToInlineStyles/tree/v2.4.0"
             },
             "time": "2025-12-02T11:56:42+00:00"
-        },
-        {
-            "name": "tinymce/tinymce",
-            "version": "8.11.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/tinymce/tinymce-dist.git",
-                "reference": "adce78c25c191077a35bb6cd8f7dc0f75308eb05"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/tinymce/tinymce-dist/zipball/adce78c25c191077a35bb6cd8f7dc0f75308eb05",
-                "reference": "adce78c25c191077a35bb6cd8f7dc0f75308eb05",
-                "shasum": ""
-            },
-            "type": "component",
-            "extra": {
-                "component": {
-                    "files": [
-                        "tinymce.min.js",
-                        "plugins/*/plugin.min.js",
-                        "themes/*/theme.min.js",
-                        "models/*/model.min.js",
-                        "skins/**",
-                        "icons/*/icons.min.js"
-                    ],
-                    "scripts": [
-                        "tinymce.js",
-                        "plugins/*/plugin.js",
-                        "themes/*/theme.js",
-                        "models/*/model.js",
-                        "icons/*/icons.js"
-                    ]
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "SEE LICENSE IN license.md"
-            ],
-            "description": "Web based JavaScript HTML WYSIWYG editor control.",
-            "homepage": "https://www.tiny.cloud/",
-            "keywords": [
-                "contenteditable",
-                "editing",
-                "html",
-                "javascript",
-                "rich editor",
-                "rich text",
-                "rich text editor",
-                "richtext",
-                "rte",
-                "text",
-                "tinymce",
-                "wysiwyg"
-            ],
-            "support": {
-                "source": "https://github.com/tinymce/tinymce-dist/tree/8.11.1"
-            },
-            "time": "2026-12-03T03:30:51+00:00"
         },
         {
             "name": "ueberdosis/tiptap-php",
