@@ -4,9 +4,7 @@ namespace App\Mail;
 
 use App\Models\Event;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -30,7 +28,7 @@ class Announce extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Conférence du ' . $this->event->long_date,
+            subject: 'Rencontre-débat du ' . $this->event->long_date,
         );
     }
 
@@ -46,8 +44,7 @@ class Announce extends Mailable
                     'event' => $this->event,
                 ]
             );
-        }
-        else {
+        } else {
             return new Content(
                 view: 'mail.notify.announce',
                 with: [

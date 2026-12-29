@@ -1,11 +1,13 @@
 @blaze
 
 @props([
-'news' => null,
+    'news' => null,
 ])
+
 @use('\Filament\Forms\Components\RichEditor\RichContentRenderer', 'render')
+
 @php
-$app_url = ($_SERVER['HTTPS'] ? 'https://' : 'http://') . $_SERVER['SERVER_NAME'];
+    $app_url = env('APP_URL');
 @endphp
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&display=swap');
@@ -85,6 +87,9 @@ $app_url = ($_SERVER['HTTPS'] ? 'https://' : 'http://') . $_SERVER['SERVER_NAME'
     <div class="brand">Les Amis du Temps des Cerises</div>
 </div>
 <div class="info">
-    {{ render::make($news->info) }}
+    @if ($news && $news->info)
+        {{ render::make($news->info) }}
+    @endif
 </div>
-<div class="foot">Retrouvez toutes nos conférences sur <a href="https://amisdutempsdescerises.org" target="_blank">https://amisdutempsdescerises.org</a>.</div>
+<div class="foot">Retrouvez toutes nos conférences sur <a href="https://amisdutempsdescerises.org"
+        target="_blank">https://amisdutempsdescerises.org</a>.</div>

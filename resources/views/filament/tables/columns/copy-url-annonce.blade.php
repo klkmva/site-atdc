@@ -3,14 +3,15 @@
     @if (\Carbon\Carbon::parse($record->date)->greaterThan(\Carbon\Carbon::today()))
     @php
     if (\str_contains(\get_class($record), 'Event')) {
-        $html = $record->canceled ? view('mail.notify.cancel', ['event'=> $record]) : view('mail.notify.announce', ['event'=> $record]);
+        $id = $record->id;
+        $type = $record->canceled ? 'cancel' : 'annonce';
     }
     else {
-        $html = view('mail.notify.actu', ['news' => $record]);
+        $id = $record->id;
+        $type = 'actu';
     }
     @endphp
-    <script>const content='{{ $html }}';</script>
-    <a href="javascript:copy(content, 'Le code html est dans le presse papier');">
+    <a href="javascript:copy({'id': '{{  $id  }}', 'type': '{{ $type }}'}, 'Le code html est dans le presse papier');">
         <x-filament::icon-button icon="heroicon-o-megaphone" color="{{ $record->canceled ? 'primary' : 'success' }}"
             title="Copie du code html de l'annonce">
         </x-filament::icon-button>

@@ -3,19 +3,21 @@
 @props([
 'event' => null,
 ])
+
 @use('\Filament\Forms\Components\RichEditor\RichContentRenderer', 'render')
+
 @php
-$speakers = $event->speakers;
-$size = sizeof($speakers);
-if ($size > 0) {
-$speaktext = 'Conférence de ' . $speakers[0]->full_name;
-for ($i=1; $i<$size; $i++) {
-    $speaktext=$speaktext . (($i==$size-1) ? ' et ' : ', ' ) . $speakers[$i]->full_name;
-    }
+    $speakers = $event->speakers;
+    $size = sizeof($speakers);
+    if ($size > 0) {
+        $speaktext = 'Rencontre-débat avec ' . $speakers[0]->full_name;
+        for ($i=1; $i<$size; $i++) {
+            $speaktext=$speaktext . (($i==$size-1) ? ' et ' : ', ' ) . $speakers[$i]->full_name;
+        }
     }
     else
-    $speaktext = '';
-    $app_url = ($_SERVER['HTTPS'] ? 'https://' : 'http://') . $_SERVER['SERVER_NAME'];
+        $speaktext = '';
+    $app_url =env('APP_URL');
 @endphp
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&display=swap');
@@ -30,17 +32,15 @@ for ($i=1; $i<$size; $i++) {
         .entete {
             display: flex;
             flex-direction: row;
+            justify-content: space-between;
             padding: 1em;
             margin-bottom: 2em;
         }
 
-        .entete img {
-            margin-right: 2em;
-        }
 
         .brand {
             font-family: 'Philosopher';
-            font-size: 1.3em;
+            font-size: 2.2em;
         }
 
         .date {
@@ -100,6 +100,28 @@ for ($i=1; $i<$size; $i++) {
             border-bottom: 1px lightgray solid;
         }
 
+        @media screen and (max-width: 1024px) {
+            .info {
+                width: 90vw;
+            }
+
+            .brand {
+                font-size: 1.8em;
+            }
+        }
+
+        @media screen and (max-width: 850px) {
+            .brand {
+                font-size: 1.5em;
+            }
+        }
+
+        @media screen and (max-width: 700px) {
+            .brand {
+                font-size: 1.2em;
+            }
+        }
+
         @media (prefers-color-scheme: dark) {
             body {
                 background-color: #1e1c1e;
@@ -114,7 +136,8 @@ for ($i=1; $i<$size; $i++) {
 
     <div class="entete">
         <img src="{{ $app_url }}/images/icons/logo.png" alt="logo des ATDC" width="30px" height="30px" />
-        <div class="brand">Les Amis du Temps des Cerises vous convient à leur prochaine conférence</div>
+        <div class="brand">Prochaine rencontre-débat des Amis du Temps des Cerises</div>
+        <img src="{{ $app_url }}/images/icons/logo.png" alt="logo des ATDC" width="30px" height="30px" />
     </div>
     <div class="body">
         <div class="date">{{ $event->long_date }}</div>
