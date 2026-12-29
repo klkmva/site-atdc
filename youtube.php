@@ -2,10 +2,10 @@
 
 use \App\Models\Event;
 
-  $API_key    = 'AIzaSyARzKKAadQaZ7s-4wmib8XE3BBlEaIAlpY';
-  $channelID  = 'UCPr_vDaKlT1hbtCYQoibfTw';
-  $maxResults = 50;
-  $nextPage   = '';
+$API_key    = env('YT_API_KEY');
+$channelID = env('YT_CHANNEL_ID');
+$maxResults = 50;
+$nextPage   = '';
 
   //use function PHPSTORM_META\type;
   try {
