@@ -2,8 +2,8 @@
 
 use \App\Models\Event;
 
-$API_key    = env('YT_API_KEY');
-$channelID = env('YT_CHANNEL_ID');
+$API_key    = config('youtube.api_key');
+$channelID = config('youtube.channel_id');
 $maxResults = 50;
 $nextPage   = '';
 

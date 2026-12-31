@@ -128,7 +128,7 @@ Route::get('/annonce/{type}/{id}', function (Request $request, string $type, int
             return view('mail.notify.error', ['event' => $event])->render();
         }
     }
-    elseif ($type == 'announce') {
+    elseif ($type == 'annonce') {
         $event = Event::find($id);
         if (! $event->canceled) {
             return view('mail.notify.announce', ['event'=> $event])->render();

@@ -15,12 +15,16 @@
     notifier.innerHTML = "";
     const duration = 2000;
     var zero;
+    var canCopy = true;
 
     function copy(options, txt) {
-        var content = '';
+        if (!canCopy) return;
+        canCopy = false;
+        var buffers = [];
+        var len = 0;
         const url = `/annonce/${options.type}/${options.id}`;
         const utf8Decoder = new TextDecoder("utf-8");
-        fetch(url).then((response) => {
+        fetch(url).then( (response) => {
             if (response.ok) {
                 const rstream = response.body;
                 const reader = rstream.getReader();
@@ -29,18 +33,22 @@
                     value
                 }) {
                     if (done) {
-                        const nav = navigator;
-                        if (nav) {
-                            nav.clipboard.writeText(content);
-                            notify(txt);
+                        try {
+                            const content = new Uint8Array(len);
+                            var offset = 0;
+                            buffers.forEach((buf) => {
+                                content.set(new Uint8Array(buf), offset);
+                                offset += buf.byteLength;
+                            });
+                            navigator.clipboard.writeText(utf8Decoder.decode(content)).then(() => notify(txt), () => notify('Erreur : Impossible d\'écrire dans le presse-papier !'));
+                        } catch (error) {
+                            notify('Erreur : Impossible d\'accéder au presse-papier !');
                         }
-                        else {
-                            notify('Erreur : Impossible d\'accéder au presse-papier !')
-                        }
+                        canCopy = true;
                         return
                     }
-                    const len = value.length;
-                    content += utf8Decoder.decode(value);
+                    len += value.byteLength;
+                    buffers.push(value);
                     return reader.read().then(processText);
                 })
             }
@@ -61,7 +69,7 @@
         } else {
             notifier.style.opacity = 1;
             zero = document.timeline.currentTime;
-            setTimeout(animatedn(zero), 1500);
+            setTimeout(setTimeout(animatedn(zero), 1500), 1000);
         }
     }
 

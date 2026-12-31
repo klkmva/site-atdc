@@ -7,7 +7,6 @@
 
     <title>{{ $title ?? config('app.name') }}</title>
     <link rel="stylesheet" href="/css/app-styles.css">
-    <script src="/js/he.js"></script>
 
     @vite(['resources/js/app.js'])
 

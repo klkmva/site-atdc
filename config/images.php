@@ -17,4 +17,10 @@ return [
 
     'default' => env('IMAGE_DRIVER', 'gd'),
 
+    /**
+     * Taille des images
+     */
+
+    'image_size' => env('IMG_SIZE', 200),
+
 ];

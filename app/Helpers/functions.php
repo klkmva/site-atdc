@@ -16,7 +16,7 @@ function saveImage(Model &$model) {
             $name = uniqid() . '.webp';
             $image = Image::fromBase64($encoded);
             $ratio = $image->width() / $image->height();
-            $dim = env('IMG_SIZE', 200);
+            $dim = config('images.image_size');
             $image->resize(width: $dim, height: $dim/$ratio)
                 ->toWebp()
                 ->storePubliclyAs($folder, $name, 'images');

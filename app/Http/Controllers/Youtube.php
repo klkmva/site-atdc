@@ -8,8 +8,8 @@ use \App\Models\Event;
 class Youtube extends Controller
 {
     public static function maj() {
-        $API_key = env('YT_API_KEY');
-        $channelID  = 'UCPr_vDaKlT1hbtCYQoibfTw';
+        $API_key = config('youtube.api_key');
+        $channelID  = config('youtube.channel_id');
         $maxResults = 50;
         $nextPage   = '';
         $result = [
@@ -115,7 +115,7 @@ class Youtube extends Controller
         //       "YOUR_CLIENT_SECRET_FILE.json" with a pointer to your
         //       client_secret.json file. For more information, see
         //       https://cloud.google.com/iam/docs/creating-managing-service-account-keys
-        $client->setAuthConfig('api-project-187193432357-49a3c0c7f161.json');
+        $client->setAuthConfig(config('youtube.id_client'));
         $client->setAccessType('offline');
 
         // Request authorization from the user.
@@ -132,7 +132,7 @@ class Youtube extends Controller
         $service = new Google_Service_YouTube($client);
 
         $queryParams = [
-            'channelId' => 'UCPr_vDaKlT1hbtCYQoibfTw',
+            'channelId' => config('youtube.channel_id'),
             'maxResults' => 50,
             'order' => 'date'
         ];

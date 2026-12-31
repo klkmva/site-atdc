@@ -4,6 +4,9 @@
 /storage/app/images/event/**
 /storage/app/images/speaker/**
 /storage/framework/views/**
+/storage/framework/cache/data/**
+/storage/framework/sessions/**
+/storage/debugbar
 /public/api-project-187193432357-49a3c0c7f161.json
 .htaccess
 *.log

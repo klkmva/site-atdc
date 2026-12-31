@@ -10,7 +10,7 @@
 
 @php
     if ($event) {
-        $app_url = env('APP_URL');
+        $app_url = config('app.url');
         $speakers = $event->speakers;
         $size = sizeof($speakers);
         if ($size > 0) {
